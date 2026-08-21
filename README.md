@@ -244,3 +244,7 @@ The implementation is authored specifically for this project and uses the brief 
 ## Branch workflow
 
 This repository keeps a visible feature branch and merge commit for the assignment workflow.
+
+## Demo status
+
+Part 1 is trained locally; Part 2 must be run against real Fashion-MNIST in an internet-enabled environment before final submission.
