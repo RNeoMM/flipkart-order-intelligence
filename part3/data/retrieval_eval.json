@@ -1,0 +1,8 @@
+[
+ {"query":"How many days can I return footwear?","relevant":["POL01"]},
+ {"query":"What happens to a COD refund after a return?","relevant":["POL04","POL11"]},
+ {"query":"Can my return be picked up from my address?","relevant":["POL06","POL10"]},
+ {"query":"What is the promised delivery date based on?","relevant":["POL05"]},
+ {"query":"What condition should a returned product be in?","relevant":["POL12"]},
+ {"query":"How long can I return an electronics product?","relevant":["POL02"]}
+]

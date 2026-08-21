@@ -1,0 +1,9 @@
+{
+  "t_star_rf": 0.47,
+  "risk_medium_cut": 0.47,
+  "risk_high_cut": 0.62,
+  "best_params": {
+    "model__max_depth": 6,
+    "model__n_estimators": 100
+  }
+}

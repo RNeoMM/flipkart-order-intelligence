@@ -1,0 +1,105 @@
+{
+  "rows": 6000,
+  "columns": 13,
+  "return_rate": 0.2275,
+  "rating_missing_pct": 13.05,
+  "rating_missing_COD_pct": 22.830867652938824,
+  "rating_missing_non_COD_pct": 6.058873963989711,
+  "missingness": "MAR",
+  "missingness_justification": "Missingness is generated conditionally from observed payment_method, so it is not MCAR and does not depend on the unobserved rating value itself.",
+  "dummy": {
+    "accuracy": 0.7725,
+    "f1_class_1": 0.0
+  },
+  "logistic_default": {
+    "accuracy": 0.5916666666666667,
+    "f1": 0.3920595533498759,
+    "recall": 0.5787545787545788,
+    "precision": 0.2964352720450281,
+    "roc_auc": 0.6252632660399652
+  },
+  "logistic_best": {
+    "threshold": 0.44,
+    "f1": 0.4090909090909091,
+    "recall": 0.7582417582417582,
+    "precision": 0.28010825439783493
+  },
+  "rf_best_params": {
+    "model__max_depth": 6,
+    "model__n_estimators": 100
+  },
+  "rf_cv_roc_auc": 0.6178362757711738,
+  "rf_test_roc_auc": 0.6142861094317404,
+  "t_star_rf": 0.47,
+  "rf_threshold_metrics": {
+    "threshold": 0.47,
+    "f1": 0.40302267002518893,
+    "recall": 0.5860805860805861,
+    "precision": 0.30710172744721687
+  },
+  "top5_impurity": [
+    {
+      "feature": "payment_method_COD",
+      "impurity_importance": 0.16646112570863122
+    },
+    {
+      "feature": "price_inr",
+      "impurity_importance": 0.1371158280613195
+    },
+    {
+      "feature": "customer_tenure_days",
+      "impurity_importance": 0.1074306316901857
+    },
+    {
+      "feature": "delivery_distance_km",
+      "impurity_importance": 0.09724351393680254
+    },
+    {
+      "feature": "discount_pct",
+      "impurity_importance": 0.08901062015778392
+    }
+  ],
+  "top5_permutation_original": [
+    {
+      "feature": "price_inr",
+      "permutation_mean": 0.009825701087836957,
+      "permutation_std": 0.005059829215127105,
+      "rank": 2
+    },
+    {
+      "feature": "customer_tenure_days",
+      "permutation_mean": -0.005118721623576065,
+      "permutation_std": 0.0018848141267721055,
+      "rank": 11
+    },
+    {
+      "feature": "discount_pct",
+      "permutation_mean": -0.0031221804684588685,
+      "permutation_std": 0.0023830648779046646,
+      "rank": 10
+    },
+    {
+      "feature": "num_previous_returns",
+      "permutation_mean": 0.007457986098762759,
+      "permutation_std": 0.002466505082874119,
+      "rank": 3
+    },
+    {
+      "feature": "payment_method",
+      "permutation_mean": 0.0950046956519448,
+      "permutation_std": 0.010726997130629289,
+      "rank": 1
+    }
+  ],
+  "overall_rf_recall_at_t_star": 0.5860805860805861,
+  "overall_rf_precision_at_t_star": 0.30710172744721687,
+  "weak_subgroup": [
+    {
+      "dimension": "payment_method",
+      "group": "Prepaid_Card",
+      "n": 283,
+      "recall": 0.061224489795918366,
+      "precision": 0.25
+    }
+  ]
+}
