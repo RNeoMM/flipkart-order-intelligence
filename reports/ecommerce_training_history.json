@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "Feature Extraction",
+    "epoch": 1,
+    "train_loss": 1.8422672653198242,
+    "train_accuracy": 0.36575,
+    "val_loss": 1.5768999347686767,
+    "val_accuracy": 0.473
+  },
+  {
+    "stage": "Feature Extraction",
+    "epoch": 2,
+    "train_loss": 1.6100854387283325,
+    "train_accuracy": 0.451375,
+    "val_loss": 1.5383436346054078,
+    "val_accuracy": 0.501
+  },
+  {
+    "stage": "Feature Extraction",
+    "epoch": 3,
+    "train_loss": 1.5707653429508208,
+    "train_accuracy": 0.461,
+    "val_loss": 1.5360166110992433,
+    "val_accuracy": 0.486
+  },
+  {
+    "stage": "Fine-tuning",
+    "epoch": 1,
+    "train_loss": 1.6007703585624695,
+    "train_accuracy": 0.459875,
+    "val_loss": 1.4751531438827514,
+    "val_accuracy": 0.526
+  },
+  {
+    "stage": "Fine-tuning",
+    "epoch": 2,
+    "train_loss": 1.0720810055732728,
+    "train_accuracy": 0.636,
+    "val_loss": 1.5110820426940919,
+    "val_accuracy": 0.538
+  },
+  {
+    "stage": "Fine-tuning",
+    "epoch": 3,
+    "train_loss": 0.6225178272724151,
+    "train_accuracy": 0.81,
+    "val_loss": 1.6752871398925782,
+    "val_accuracy": 0.512
+  }
+]

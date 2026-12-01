@@ -1,0 +1,253 @@
+{
+  "model_version": "2.0",
+  "architecture": "ResNet-18",
+  "dataset": "Fashion-MNIST",
+  "device": "mps",
+  "batch_size": 32,
+  "train_size": 55000,
+  "val_size": 5000,
+  "test_size": 10000,
+  "feature_extraction_val_accuracy": 0.884,
+  "fine_tuning_required": false,
+  "fine_tuned": false,
+  "final_val_accuracy": 0.884,
+  "test_accuracy": 0.872,
+  "test_loss": 0.3533709380865097,
+  "macro_f1": 0.8713604995784767,
+  "weighted_f1": 0.8713604995784766,
+  "confusion_matrix": [
+    [
+      869,
+      4,
+      18,
+      32,
+      3,
+      1,
+      65,
+      0,
+      7,
+      1
+    ],
+    [
+      3,
+      965,
+      3,
+      23,
+      1,
+      1,
+      3,
+      0,
+      1,
+      0
+    ],
+    [
+      16,
+      0,
+      873,
+      5,
+      40,
+      0,
+      64,
+      0,
+      2,
+      0
+    ],
+    [
+      33,
+      4,
+      23,
+      863,
+      28,
+      0,
+      49,
+      0,
+      0,
+      0
+    ],
+    [
+      5,
+      0,
+      95,
+      34,
+      744,
+      0,
+      120,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      913,
+      1,
+      64,
+      2,
+      20
+    ],
+    [
+      188,
+      0,
+      65,
+      41,
+      84,
+      0,
+      616,
+      0,
+      4,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      11,
+      0,
+      957,
+      2,
+      30
+    ],
+    [
+      5,
+      0,
+      0,
+      3,
+      1,
+      2,
+      10,
+      2,
+      976,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      8,
+      0,
+      46,
+      1,
+      944
+    ]
+  ],
+  "classification_report": {
+    "T-shirt/top": {
+      "precision": 0.7765862377122431,
+      "recall": 0.869,
+      "f1-score": 0.8201982067012742,
+      "support": 1000.0
+    },
+    "Trouser": {
+      "precision": 0.9917780061664954,
+      "recall": 0.965,
+      "f1-score": 0.9782057780030411,
+      "support": 1000.0
+    },
+    "Pullover": {
+      "precision": 0.8105849582172702,
+      "recall": 0.873,
+      "f1-score": 0.8406355320173327,
+      "support": 1000.0
+    },
+    "Dress": {
+      "precision": 0.8612774451097804,
+      "recall": 0.863,
+      "f1-score": 0.8621378621378621,
+      "support": 1000.0
+    },
+    "Coat": {
+      "precision": 0.8257491675915649,
+      "recall": 0.744,
+      "f1-score": 0.7827459231983167,
+      "support": 1000.0
+    },
+    "Sandal": {
+      "precision": 0.9754273504273504,
+      "recall": 0.913,
+      "f1-score": 0.9431818181818182,
+      "support": 1000.0
+    },
+    "Shirt": {
+      "precision": 0.6637931034482759,
+      "recall": 0.616,
+      "f1-score": 0.6390041493775933,
+      "support": 1000.0
+    },
+    "Sneaker": {
+      "precision": 0.8952291861552854,
+      "recall": 0.957,
+      "f1-score": 0.9250845819236346,
+      "support": 1000.0
+    },
+    "Bag": {
+      "precision": 0.9789368104312939,
+      "recall": 0.976,
+      "f1-score": 0.9774661992989484,
+      "support": 1000.0
+    },
+    "Ankle boot": {
+      "precision": 0.9458917835671342,
+      "recall": 0.944,
+      "f1-score": 0.944944944944945,
+      "support": 1000.0
+    },
+    "accuracy": 0.872,
+    "macro avg": {
+      "precision": 0.8725254048826694,
+      "recall": 0.8720000000000001,
+      "f1-score": 0.8713604995784767,
+      "support": 10000.0
+    },
+    "weighted avg": {
+      "precision": 0.8725254048826695,
+      "recall": 0.872,
+      "f1-score": 0.8713604995784766,
+      "support": 10000.0
+    }
+  },
+  "training_history": [
+    {
+      "stage": "Feature Extraction",
+      "epoch": 1,
+      "train_loss": 0.5115991793242368,
+      "train_accuracy": 0.8200545454545455,
+      "val_loss": 0.3469453911781311,
+      "val_accuracy": 0.8762
+    },
+    {
+      "stage": "Feature Extraction",
+      "epoch": 2,
+      "train_loss": 0.41203842636238447,
+      "train_accuracy": 0.8508909090909091,
+      "val_loss": 0.32838013520240783,
+      "val_accuracy": 0.8778
+    },
+    {
+      "stage": "Feature Extraction",
+      "epoch": 3,
+      "train_loss": 0.39906064620018006,
+      "train_accuracy": 0.8546181818181818,
+      "val_loss": 0.3169970689296722,
+      "val_accuracy": 0.884
+    }
+  ],
+  "sample_images": [
+    "data/sample_images/00_t-shirt_top.png",
+    "data/sample_images/01_trouser.png",
+    "data/sample_images/02_pullover.png",
+    "data/sample_images/03_dress.png",
+    "data/sample_images/04_coat.png",
+    "data/sample_images/05_sandal.png",
+    "data/sample_images/06_shirt.png",
+    "data/sample_images/07_sneaker.png",
+    "data/sample_images/08_bag.png",
+    "data/sample_images/09_ankle_boot.png"
+  ]
+}

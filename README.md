@@ -1,250 +1,172 @@
 # Flipkart Order Intelligence & Support Assistant
 
-A single end-to-end support system combining:
+An independent, full-stack AI/ML portfolio project that combines return-risk scoring, product image classification, explainable AI and retrieval-augmented customer support in one interactive web application. It is a demonstration, not an official Flipkart product or policy service.
 
-1. **Part 1:** return-risk scoring with a deterministic 6,000-row order dataset, Logistic Regression analysis, tuned Random Forest, threshold calibration, feature/permutation importance, and subgroup analysis.
-2. **Part 2:** Fashion-MNIST product-image classification using the required **pretrained ResNet-18 transfer-learning pattern**. The training script downloads the canonical dataset and ImageNet weights when internet is available.
-3. **Part 3:** a LangGraph support agent with grounded policy retrieval, real model tools, deterministic `MOCK_LLM`, prompt-injection filtering, groundedness refusal, conversational state, and a Streamlit frontend.
+**Status:** Local React/FastAPI application and Linux AMD64 Docker deployment verified. Public hosting is not yet available.
 
-The code in this repository is newly authored for this brief. It is not copied from the earlier HOG/synthetic prototype. The assignment's required public Fashion-MNIST source is used directly by `part2/train_classifier.py`; no synthetic dataset is substituted in the submission training path.
+## Features
 
-> **Important environment note:** this build environment has outbound network access disabled, so I could not honestly download Fashion-MNIST or pretrained ImageNet weights here. Part 1 is fully trained and verified locally. Part 2 is submission-ready and is designed to be run once in Google Colab/Kaggle/a normal internet-enabled Python environment. Do **not** claim a Part 2 score until that real run has completed. This avoids fabricating an acceptance result.
+| Module | Implementation |
+| --- | --- |
+| Return Risk | Random Forest with feature engineering, validation-selected decision threshold and three risk bands |
+| Explainable AI | SHAP TreeExplainer, grouped feature contributions, prediction reconstruction and global importance |
+| Product Classifier | ResNet-18 transfer learning on ten e-commerce categories |
+| Fashion Classifier | Separate Fashion-MNIST ResNet-18 classifier |
+| AI Assistant | LangGraph intent routing, semantic policy retrieval, optional Gemini generation and local fallback |
+| Model Metrics | Actual evaluation reports, confusion matrix, ROC/PR curves and feature importance |
+| Architecture & Demo | System overview and guided walkthrough for reviewers |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI[React + Vite] <-->|HTTP / JSON / multipart| API[FastAPI]
+    API --> RF[Feature engineering + Random Forest]
+    RF --> SHAP[SHAP TreeExplainer]
+    API --> CV[ResNet-18 classifiers]
+    API --> AG[LangGraph assistant]
+    AG --> RF
+    AG --> RAG[Sentence Transformers + FAISS]
+    RAG --> KB[Demo policy knowledge base]
+    AG --> GEN[Optional Gemini or local response]
+    API --> MET[Saved evaluation reports]
+```
+
+The Docker image builds the frontend and serves it together with the backend on one origin. The default container runs on CPU and does not require a Gemini API key.
+
+## Model evaluation
+
+### Return-risk model V3.0
+
+The dataset contains 6,000 synthetic orders, split into 3,600 training, 1,200 validation and 1,200 test records using stratification and random state 42. The Random Forest uses 200 trees, maximum depth 6 and balanced class weights. Its classification threshold of 0.43 was selected on validation data; the high-risk band begins at 0.58.
+
+| Test metric | Value |
+| --- | ---: |
+| ROC-AUC | 0.6284 |
+| Average precision | 0.3229 |
+| F1 score | 0.4015 |
+| Recall | 78.02% |
+| Precision | 27.03% |
+| Accuracy | 47.08% |
+| Balanced accuracy | 58.00% |
+| Specificity | 37.97% |
+| Majority-class baseline accuracy | 77.25% |
+
+Confusion matrix (rows = actual, columns = predicted; class order = not returned, returned):
+
+| | Not returned | Returned |
+| --- | ---: | ---: |
+| Not returned | 352 | 575 |
+| Returned | 60 | 213 |
+
+The test set has a 22.75% return rate. This operating point identifies many returns but generates many false alerts. The model has modest discrimination and is not suitable for real business decisions. Scores are not calibrated return probabilities. The original test split was reconstructed and previously inspected during development; these results are retrospective, not a fresh independent evaluation.
+
+### Explainability
+
+SHAP explains all 23 transformed features, aggregated into 16 groups. Global explanations were calculated across all 1,200 test orders, with maximum reconstruction error approximately 1.05 × 10^-15. Payment method was the largest mean absolute grouped contribution (7.154 percentage points). SHAP and impurity-based importance explain model behavior, not causal relationships.
+
+### Computer vision
+
+Previously recorded held-out evaluation results:
+
+| Model | Test accuracy | Macro F1 |
+| --- | ---: | ---: |
+| Fashion-MNIST ResNet-18 | 87.2% | 0.8714 |
+| E-commerce ResNet-18 | 49.1% | 0.4805 |
+
+The Fashion-MNIST model is designed for grayscale fashion images; use the separate e-commerce classifier for ordinary product photos. The e-commerce classifier is experimental, and its predictions should be checked by a human. Its training categories and policy categories are separate taxonomies.
+
+## Run locally with Docker
+
+From the repository root, with Docker running:
+
+```bash
+docker build --platform linux/amd64 -t order-intelligence:demo .
+docker run --rm --platform linux/amd64 \
+  --name order-intelligence-demo \
+  -p 127.0.0.1:7860:7860 \
+  -e GEMINI_ENABLED=0 \
+  order-intelligence:demo
+```
+
+Open <http://localhost:7860/>. API documentation is at <http://localhost:7860/docs>. On Apple Silicon, this targets the AMD64 Linux architecture using emulation. The first policy-retrieval request may download a public embedding model; network access may be needed. See [DEPLOYMENT.md](DEPLOYMENT.md) for more details.
+
+## Developer workflow
+
+Use Python 3.12 and Node.js. Create a virtual environment and install the requirements appropriate to your platform; the Docker configuration is the reference Linux CPU build.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pip check
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+In a separate terminal:
+
+```bash
+cd frontend-react
+npm ci
+printf 'VITE_API_URL=http://127.0.0.1:8000\n' > .env.local
+npm run dev
+```
+
+Open <http://localhost:5173/>. Saved model files and evaluation reports are required. Do not blindly upgrade model libraries; serialized models can be version-sensitive. For Linux, use the pinned CPU dependencies in the Dockerfile.
+
+For optional Gemini generation, copy `.env.example` to `.env`, configure a private server-side API key and set `GEMINI_ENABLED=1`. Keep Gemini disabled for unrestricted public demonstrations unless quota and abuse controls are sufficient. Never put keys in frontend environment variables, commits or image build arguments.
+
+## API reference
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Server availability |
+| POST | `/api/return-risk` | Order risk score |
+| POST | `/api/explain-risk` | SHAP explanation |
+| POST | `/api/classify-image` | E-commerce image classification |
+| POST | `/api/classify-fashion` | Fashion image classification |
+| POST | `/api/chat` | Risk or policy assistant |
+| GET | `/api/model-metrics` | Evaluation and importance reports |
+
+Example:
+
+```bash
+curl -X POST http://localhost:7860/api/return-risk \
+  -H 'Content-Type: application/json' \
+  -d '{"price_inr":1999,"discount_pct":20,"customer_tenure_days":180,"num_previous_orders":4,"num_previous_returns":1,"delivery_distance_km":120,"delivery_days":4,"is_weekend_order":0,"rating_given":4,"product_category":"Apparel","payment_method":"COD"}'
+```
+
+Expected model score for the saved V3.0 model: approximately 0.63455 (High risk).
+
+## Automated tests and safeguards
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/ -v
+```
+
+Latest recorded local run: **57 passed** (36 core tests, 12 AI workflow tests and 9 API protection tests). These include prediction regression, SHAP reconstruction, validation, image handling, policy retrieval, simulated Gemini failure and rate-limit checks. Passing tests do not establish complete security. The Docker application was also exercised locally; the full test suite was not reported as run inside the container.
+
+The demo uses request body limits, concurrency limits, in-memory rate limiting and a single server worker. It has no user authentication. Public deployment requires appropriate trusted-proxy configuration, hosting-level abuse protection and monitoring.
 
 ## Repository layout
 
 ```text
-.
-├── part1/
-│   ├── generate_orders.py
-│   ├── orders_dataset.csv
-│   ├── train_return_risk.py
-│   └── models/
-│       ├── return_risk_model.pkl
-│       └── return_risk_metadata.json
-├── part2/
-│   ├── train_classifier.py
-│   ├── inference.py
-│   ├── requirements.txt
-│   ├── data/sample_images/        # created after real Fashion-MNIST run
-│   └── models/product_classifier.pt # created after real Fashion-MNIST run
-├── part3/
-│   ├── agent.py
-│   ├── tools.py
-│   ├── retrieval.py
-│   ├── evaluate_retrieval.py
-│   ├── data/
-│   │   ├── policy_kb.json
-│   │   └── retrieval_eval.json
-│   └── transcripts/
-├── frontend/app.py
-├── reports/
-└── requirements.txt
+backend/           FastAPI routes, middleware, metrics and deployment entry point
+frontend-react/    React dashboard and guided demo
+part1/             Return-risk model, feature engineering and SHAP
+part2/             Fashion and e-commerce image classifiers
+part3/             Policy knowledge base, retrieval and LangGraph assistant
+reports/           Historical training and evaluation reports
+part1/reports/     Current return-risk evaluation and importance reports
+tests/             Core, AI workflow and API protection tests
+Dockerfile         Combined CPU-only container
+DEPLOYMENT.md      Deployment configuration and limitations
 ```
 
-## Part 1 — verified local results
-
-The generator is copied from the brief exactly, including `np.random.default_rng(42)` and all fixed category/payment distributions.
-
-Run:
-
-```bash
-python part1/generate_orders.py
-python part1/train_return_risk.py
-```
-
-Verified output:
-
-| Measure | Result |
-|---|---:|
-| Rows | 6,000 |
-| Columns | 13 |
-| Return rate | 22.75% |
-| Missing `rating_given` | 13.05% |
-| Missing rating — COD | 22.831% |
-| Missing rating — non-COD | 6.059% |
-| Dummy accuracy | 77.25% |
-| Dummy F1 for class 1 | 0.000 |
-| Logistic ROC-AUC | 0.6253 |
-| Logistic F1 @ 0.50 | 0.3921 |
-| Logistic best threshold | 0.44 |
-| Logistic recall @ best threshold | 75.82% |
-| Logistic precision @ best threshold | 28.01% |
-| Random Forest best params | `max_depth=6`, `n_estimators=100` |
-| Random Forest CV ROC-AUC | 0.6178 |
-| Random Forest test ROC-AUC | 0.6143 |
-| `t*_rf` | 0.47 |
-| Random Forest F1 @ `t*_rf` | 0.4030 |
-| Random Forest recall @ `t*_rf` | 58.61% |
-| Random Forest precision @ `t*_rf` | 30.71% |
-
-### Missingness classification
-
-`rating_given` is **MAR (missing at random conditional on observed `payment_method`)**. The generator uses a 22% missing probability for COD and 6% for non-COD orders, producing measured missingness of **22.831% vs 6.059%**. Therefore the missingness is not MCAR; it also is not MNAR because the generator does not condition missingness on the unobserved rating value itself.
-
-### Honest evaluation
-
-The DummyClassifier demonstrates the classic **high-accuracy, zero-recall trap**: it gets 77.25% accuracy simply by predicting the majority class every time, but its F1 for returned orders is zero. The useful comparison is therefore against a baseline and with business-aligned metrics such as recall, precision, F1 and ROC-AUC rather than accuracy alone.
-
-### Threshold trade-off
-
-The Logistic Regression default recall is 57.88%. At the F1-maximising threshold of 0.44, recall rises to 75.82% — a **17.95 percentage-point increase** — while precision falls from 29.64% to 28.01%. This intentionally accepts more false positives in exchange for catching more orders that are actually returned.
-
-### Random Forest explainability
-
-The impurity-based top five are:
-
-1. `payment_method_COD`
-2. `price_inr`
-3. `customer_tenure_days`
-4. `delivery_distance_km`
-5. `discount_pct`
-
-`payment_method_COD` is expected to matter because COD has a direct positive coefficient in the seeded return-generating process. Price matters because the generator gives higher-priced orders a positive contribution to return probability. Customer tenure matters because the generator applies a tenure-related adjustment. Discount can shift the synthetic return probability, while delivery distance appears in the impurity ranking despite not being part of the actual return-generating equation — a useful example of why tree impurity importance should be checked with permutation importance.
-
-The permutation comparison shows the strongest real signal at the raw-feature level comes from `payment_method` (mean ROC-AUC drop about **0.0950**), followed by `price_inr` (**0.0098**) and `num_previous_returns` (**0.0075**). `customer_tenure_days` and `discount_pct` have negative mean drops in this held-out permutation run. A continuous variable can be overrated by impurity importance because a tree has many possible split points on a high-cardinality numeric column and can accumulate split-gain credit from noise.
-
-### Subgroup/root-cause result
-
-The weakest clearly identified subgroup in the saved run is **Prepaid_Card**, with recall **6.12%** and precision **25.00%**, versus overall recall **58.61%** and precision **30.71%** at `t*_rf`. A concrete next step is to evaluate a **Prepaid_Card-specific decision threshold** on a validation split, chosen to recover recall while monitoring precision, rather than using the global 0.47 threshold for every payment method.
-
-### Saved artifact and risk buckets
-
-`part1/models/return_risk_model.pkl` is the fitted **tuned Random Forest pipeline**, not Logistic Regression. Part 3 calls its real `predict_proba` output. The saved `t*_rf` is **0.47**; the current bucket policy is:
-
-- Low: probability `< 0.47`
-- Medium: `0.47 <= probability < 0.62`
-- High: probability `>= 0.62`
-
-The high cut is `t*_rf + 0.15`.
-
-## Part 2 — real Fashion-MNIST transfer learning
-
-This part deliberately uses the required source and architecture instead of the previous synthetic HOG workaround.
-
-### Training environment
-
-On an internet-enabled machine:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\\Scripts\\activate
-pip install -r requirements.txt
-python part2/train_classifier.py
-```
-
-The script uses:
-
-- Fashion-MNIST: 60,000 training images + 10,000 untouched test images.
-- Stratified validation split: 55,000 train / 5,000 validation / 10,000 test.
-- Grayscale replicated to 3 channels.
-- Resize: **224×224**, matching ResNet-18.
-- ImageNet mean/std normalization.
-- Pretrained `ResNet18_Weights.DEFAULT`.
-- Frozen backbone with a new 10-class classifier head.
-- Adam, learning rate `1e-3`, batch size `128`.
-- If validation accuracy is below 80%, `layer4` is unfrozen while earlier layers stay frozen and Adam uses `1e-4`.
-
-The script saves the real model to `part2/models/product_classifier.pt`, exports one real test image per class into `part2/data/sample_images/`, and writes evaluation results to `reports/part2_metrics.json`.
-
-**Do not invent the final accuracy/confusion matrix.** They must come from the actual Fashion-MNIST run. The code itself prints and saves the full 10×10 confusion matrix and per-class precision/recall.
-
-## Part 3 — support agent
-
-The policy KB contains 14 short documents and is chunked sentence-wise. The preferred retrieval stack is:
-
-- `sentence-transformers` with `all-MiniLM-L6-v2`
-- FAISS inner-product index over normalized embeddings
-
-For environments where those optional packages/model weights are unavailable, the local demo falls back to TF-IDF so the frontend can still be exercised. A graded submission should install the listed packages and build the real sentence-transformer + FAISS index.
-
-The graph contains four required nodes:
-
-1. intent
-2. retrieval
-3. tools
-4. response
-
-It has conditional routing after the intent node. `MOCK_LLM` is deterministic and uses zero API keys/network calls.
-
-### 4S + role prompt
-
-The response prompt is annotated as:
-
-- **Specific:** answer only from retrieved policy or real tool output.
-- **Short:** keep customer responses concise.
-- **Surround:** use the supplied evidence as the answer context.
-- **Single:** emit one structured JSON object.
-- **Role:** Flipkart support assistant.
-
-The intent examples included in the prompt route footwear-return questions to `policy`, return-probability questions to `return_risk`, and product-photo questions to `product_category`.
-
-### Guardrails
-
-Input-side injection patterns such as `ignore previous instructions`, `ignore all rules`, and `pretend you are` are blocked. Policy answers require a retrieval score of at least **0.30**; otherwise the response explicitly refuses to fabricate an answer and prints the best score and threshold.
-
-### Retrieval evaluation
-
-Run:
-
-```bash
-cd part3
-python evaluate_retrieval.py
-```
-
-Precision@3 and Recall@3 are calculated at the **document level** after deduplicating chunk parent IDs. The six evaluation queries and their document-level answer keys are in `part3/data/retrieval_eval.json`.
-
-## Frontend
-
-After Part 1 is available, the UI can already run in mock mode:
-
-```bash
-pip install -r requirements.txt
-streamlit run frontend/app.py
-```
-
-The sidebar collects the same Part 1 features, and the chat interface routes policy and risk questions through the agent. After the real Part 2 training run, committed sample images can also be classified by the image tool.
-
-## Git workflow required by the brief
-
-The repository history is intentionally built around a feature branch with two commits followed by a merge into `main`:
-
-```bash
-git checkout -b feature/support-agent
-git add .
-git commit -m "feat: add support agent foundation"
-# make the second feature commit
-git add .
-git commit -m "feat: add frontend and evaluation"
-git checkout main
-git merge --no-ff feature/support-agent -m "merge: support agent feature"
-git log --graph --all --decorate --oneline
-```
-
-For the final repository, make the merge commit visible on GitHub. Do not squash the feature branch into one commit.
-
-## Originality / plagiarism
-
-The implementation is authored specifically for this project and uses the brief only as the specification. No copied repository code is being presented as original work. However, no tool can guarantee how an institution's plagiarism detector will score code; review the repository yourself and understand the implementation before submission.
-
-## Final submission checklist
-
-- [x] Part 1 exact 6,000-row generator and CSV
-- [x] Part 1 trained Random Forest artifact
-- [x] Part 1 threshold calibration and subgroup reports
-- [x] Part 3 policy KB, RAG code, tools, guardrails and agent graph
-- [x] Streamlit frontend
-- [x] 8 transcript files
-- [ ] Run real Fashion-MNIST Part 2 once online
-- [ ] Commit `part2/models/product_classifier.pt`
-- [ ] Commit at least 5 real test PNGs under `part2/data/sample_images/`
-- [ ] Run retrieval evaluation with sentence-transformers + FAISS
-- [ ] Create two feature commits on a branch and merge with `--no-ff`
-- [ ] Push the single public GitHub repository URL
-
-## Branch workflow
-
-This repository keeps a visible feature branch and merge commit for the assignment workflow.
-
-## Demo status
-
-Part 1 is trained locally; Part 2 must be run against real Fashion-MNIST in an internet-enabled environment before final submission.
+## Data and responsible use
+
+- Order data is synthetic; no real customer data is required for the demo.
+- Policy documents are illustrative and must not be treated as official retailer policy.
+- The image datasets and pretrained model weights originate from third parties; review their respective licenses and redistribution terms before publishing data, sample images or checkpoints.
+- The project is intended for education and portfolio demonstration, not automated return denial, customer profiling or production decision-making.

@@ -1,0 +1,26 @@
+[
+  {
+    "stage": "Feature Extraction",
+    "epoch": 1,
+    "train_loss": 0.5115991793242368,
+    "train_accuracy": 0.8200545454545455,
+    "val_loss": 0.3469453911781311,
+    "val_accuracy": 0.8762
+  },
+  {
+    "stage": "Feature Extraction",
+    "epoch": 2,
+    "train_loss": 0.41203842636238447,
+    "train_accuracy": 0.8508909090909091,
+    "val_loss": 0.32838013520240783,
+    "val_accuracy": 0.8778
+  },
+  {
+    "stage": "Feature Extraction",
+    "epoch": 3,
+    "train_loss": 0.39906064620018006,
+    "train_accuracy": 0.8546181818181818,
+    "val_loss": 0.3169970689296722,
+    "val_accuracy": 0.884
+  }
+]

@@ -5,3 +5,17 @@ __pycache__/
 part2/data/FashionMNIST/
 part3/index/*
 !part3/index/.gitkeep
+
+part2/ecommerce/data/
+part2/data/FashionMNIST/
+.env
+.env.*
+!.env.example
+
+node_modules/
+.pytest_cache/
+.DS_Store
+frontend-react/dist/
+.vscode/
+*.pem
+*.key

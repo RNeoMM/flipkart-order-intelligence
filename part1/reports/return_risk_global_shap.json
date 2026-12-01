@@ -1,0 +1,309 @@
+{
+  "model": "Random Forest",
+  "model_version": "3.0",
+  "model_sha256": "90de2c32c33451aea1d93fc3b164d8f4c153ae16ebe02b212822d944ed88b210",
+  "dataset_sha256": "79c0e7eb5874ea5e1f39a1efd106e3215263a291dc9dc266f54532d6d2d75cb1",
+  "evaluation_split": "Reconstructed original test split",
+  "random_state": 42,
+  "training_rows": 3600,
+  "validation_rows": 1200,
+  "test_rows": 1200,
+  "test_returned_count": 273,
+  "threshold": 0.43,
+  "threshold_rule": "score >= threshold",
+  "threshold_selection_split": "validation",
+  "limitations": "Synthetic data; previously inspected test split. Original membership is assumed reproducible from unchanged CSV row order and split configuration. Scores are not calibrated return probabilities.",
+  "method": "SHAP TreeExplainer - mean absolute grouped contribution",
+  "baseline_score": 0.49998472222222196,
+  "sample_count": 1200,
+  "transformed_feature_count": 23,
+  "grouped_feature_count": 16,
+  "max_additivity_error": 1.0547118733938987e-15,
+  "additivity_passed": true,
+  "grouped_features": [
+    {
+      "feature": "payment_method",
+      "label": "Payment method",
+      "members": [
+        "payment_method_COD",
+        "payment_method_Prepaid_Card",
+        "payment_method_Prepaid_UPI",
+        "payment_method_Wallet"
+      ],
+      "mean_absolute_shap": 0.07153964510459723,
+      "mean_absolute_percentage_points": 7.153964510459724,
+      "mean_signed_shap": -0.00744292578858853
+    },
+    {
+      "feature": "is_fit_sensitive",
+      "label": "Fit-sensitive product",
+      "members": [
+        "is_fit_sensitive"
+      ],
+      "mean_absolute_shap": 0.01932758338931342,
+      "mean_absolute_percentage_points": 1.932758338931342,
+      "mean_signed_shap": -0.0017179856009650676
+    },
+    {
+      "feature": "previous_return_ratio",
+      "label": "Previous return ratio",
+      "members": [
+        "previous_return_ratio"
+      ],
+      "mean_absolute_shap": 0.019048444207922628,
+      "mean_absolute_percentage_points": 1.9048444207922628,
+      "mean_signed_shap": -0.0015737415137793101
+    },
+    {
+      "feature": "delivery_delay",
+      "label": "Delivery delay",
+      "members": [
+        "delivery_delay"
+      ],
+      "mean_absolute_shap": 0.011315363656625839,
+      "mean_absolute_percentage_points": 1.1315363656625839,
+      "mean_signed_shap": -0.0016597545437835803
+    },
+    {
+      "feature": "effective_price",
+      "label": "Effective price",
+      "members": [
+        "effective_price"
+      ],
+      "mean_absolute_shap": 0.011268432990477,
+      "mean_absolute_percentage_points": 1.1268432990477,
+      "mean_signed_shap": -0.002615672296118719
+    },
+    {
+      "feature": "delivery_days",
+      "label": "Delivery duration",
+      "members": [
+        "delivery_days"
+      ],
+      "mean_absolute_shap": 0.010229391093653357,
+      "mean_absolute_percentage_points": 1.0229391093653357,
+      "mean_signed_shap": -0.0017708013495974055
+    },
+    {
+      "feature": "product_category",
+      "label": "Product category",
+      "members": [
+        "product_category_Apparel",
+        "product_category_Beauty",
+        "product_category_Electronics",
+        "product_category_Footwear",
+        "product_category_Home"
+      ],
+      "mean_absolute_shap": 0.009899049730711196,
+      "mean_absolute_percentage_points": 0.9899049730711197,
+      "mean_signed_shap": -0.0007665749367006669
+    },
+    {
+      "feature": "customer_tenure_days",
+      "label": "Customer tenure",
+      "members": [
+        "customer_tenure_days"
+      ],
+      "mean_absolute_shap": 0.006105925054237818,
+      "mean_absolute_percentage_points": 0.6105925054237819,
+      "mean_signed_shap": -0.0020253760150170962
+    },
+    {
+      "feature": "price_inr",
+      "label": "Product price",
+      "members": [
+        "price_inr"
+      ],
+      "mean_absolute_shap": 0.005412655874268231,
+      "mean_absolute_percentage_points": 0.5412655874268232,
+      "mean_signed_shap": -0.0026284396423496086
+    },
+    {
+      "feature": "discount_pct",
+      "label": "Discount",
+      "members": [
+        "discount_pct"
+      ],
+      "mean_absolute_shap": 0.00457874457593745,
+      "mean_absolute_percentage_points": 0.45787445759374495,
+      "mean_signed_shap": -0.0012705891725991044
+    },
+    {
+      "feature": "delivery_distance_km",
+      "label": "Delivery distance",
+      "members": [
+        "delivery_distance_km"
+      ],
+      "mean_absolute_shap": 0.0037184529630469375,
+      "mean_absolute_percentage_points": 0.37184529630469376,
+      "mean_signed_shap": -0.0014449756094819684
+    },
+    {
+      "feature": "num_previous_orders",
+      "label": "Previous orders",
+      "members": [
+        "num_previous_orders"
+      ],
+      "mean_absolute_shap": 0.0035652332180338437,
+      "mean_absolute_percentage_points": 0.35652332180338436,
+      "mean_signed_shap": -0.0016230323007387151
+    },
+    {
+      "feature": "num_previous_returns",
+      "label": "Previous returns",
+      "members": [
+        "num_previous_returns"
+      ],
+      "mean_absolute_shap": 0.00294667475065506,
+      "mean_absolute_percentage_points": 0.294667475065506,
+      "mean_signed_shap": -0.00047919704097513024
+    },
+    {
+      "feature": "rating_given",
+      "label": "Customer rating",
+      "members": [
+        "rating_given"
+      ],
+      "mean_absolute_shap": 0.0018874240028934996,
+      "mean_absolute_percentage_points": 0.18874240028934997,
+      "mean_signed_shap": -0.0005517674294496798
+    },
+    {
+      "feature": "is_weekend_order",
+      "label": "Weekend order",
+      "members": [
+        "is_weekend_order"
+      ],
+      "mean_absolute_shap": 0.0009545445610530411,
+      "mean_absolute_percentage_points": 0.09545445610530412,
+      "mean_signed_shap": -0.0003465551978582901
+    },
+    {
+      "feature": "is_new_customer",
+      "label": "New customer",
+      "members": [
+        "is_new_customer"
+      ],
+      "mean_absolute_shap": 0.00041637017386791247,
+      "mean_absolute_percentage_points": 0.04163701738679125,
+      "mean_signed_shap": -9.674214985044388e-05
+    }
+  ],
+  "transformed_features": [
+    {
+      "feature": "payment_method_COD",
+      "mean_absolute_shap": 0.050363792352398656,
+      "mean_absolute_percentage_points": 5.036379235239866
+    },
+    {
+      "feature": "is_fit_sensitive",
+      "mean_absolute_shap": 0.01932758338931342,
+      "mean_absolute_percentage_points": 1.932758338931342
+    },
+    {
+      "feature": "previous_return_ratio",
+      "mean_absolute_shap": 0.019048444207922628,
+      "mean_absolute_percentage_points": 1.9048444207922628
+    },
+    {
+      "feature": "payment_method_Prepaid_Card",
+      "mean_absolute_shap": 0.015318376897351934,
+      "mean_absolute_percentage_points": 1.5318376897351933
+    },
+    {
+      "feature": "payment_method_Prepaid_UPI",
+      "mean_absolute_shap": 0.014005240501486398,
+      "mean_absolute_percentage_points": 1.4005240501486398
+    },
+    {
+      "feature": "delivery_delay",
+      "mean_absolute_shap": 0.011315363656625839,
+      "mean_absolute_percentage_points": 1.1315363656625839
+    },
+    {
+      "feature": "effective_price",
+      "mean_absolute_shap": 0.011268432990477,
+      "mean_absolute_percentage_points": 1.1268432990477
+    },
+    {
+      "feature": "delivery_days",
+      "mean_absolute_shap": 0.010229391093653357,
+      "mean_absolute_percentage_points": 1.0229391093653357
+    },
+    {
+      "feature": "customer_tenure_days",
+      "mean_absolute_shap": 0.006105925054237818,
+      "mean_absolute_percentage_points": 0.6105925054237819
+    },
+    {
+      "feature": "price_inr",
+      "mean_absolute_shap": 0.005412655874268231,
+      "mean_absolute_percentage_points": 0.5412655874268232
+    },
+    {
+      "feature": "product_category_Apparel",
+      "mean_absolute_shap": 0.0049471120016395965,
+      "mean_absolute_percentage_points": 0.49471120016395964
+    },
+    {
+      "feature": "discount_pct",
+      "mean_absolute_shap": 0.00457874457593745,
+      "mean_absolute_percentage_points": 0.45787445759374495
+    },
+    {
+      "feature": "delivery_distance_km",
+      "mean_absolute_shap": 0.0037184529630469375,
+      "mean_absolute_percentage_points": 0.37184529630469376
+    },
+    {
+      "feature": "num_previous_orders",
+      "mean_absolute_shap": 0.0035652332180338437,
+      "mean_absolute_percentage_points": 0.35652332180338436
+    },
+    {
+      "feature": "product_category_Electronics",
+      "mean_absolute_shap": 0.0031009598004821622,
+      "mean_absolute_percentage_points": 0.3100959800482162
+    },
+    {
+      "feature": "num_previous_returns",
+      "mean_absolute_shap": 0.00294667475065506,
+      "mean_absolute_percentage_points": 0.294667475065506
+    },
+    {
+      "feature": "product_category_Footwear",
+      "mean_absolute_shap": 0.00226977608095401,
+      "mean_absolute_percentage_points": 0.226977608095401
+    },
+    {
+      "feature": "payment_method_Wallet",
+      "mean_absolute_shap": 0.002219936649264465,
+      "mean_absolute_percentage_points": 0.2219936649264465
+    },
+    {
+      "feature": "product_category_Beauty",
+      "mean_absolute_shap": 0.002087423186078453,
+      "mean_absolute_percentage_points": 0.2087423186078453
+    },
+    {
+      "feature": "rating_given",
+      "mean_absolute_shap": 0.0018874240028934996,
+      "mean_absolute_percentage_points": 0.18874240028934997
+    },
+    {
+      "feature": "is_weekend_order",
+      "mean_absolute_shap": 0.0009545445610530411,
+      "mean_absolute_percentage_points": 0.09545445610530412
+    },
+    {
+      "feature": "product_category_Home",
+      "mean_absolute_shap": 0.0009196925694788496,
+      "mean_absolute_percentage_points": 0.09196925694788495
+    },
+    {
+      "feature": "is_new_customer",
+      "mean_absolute_shap": 0.00041637017386791247,
+      "mean_absolute_percentage_points": 0.04163701738679125
+    }
+  ]
+}

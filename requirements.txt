@@ -9,3 +9,10 @@ torchvision>=0.17
 langgraph>=0.2
 sentence-transformers>=3.0
 faiss-cpu>=1.8
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+python-multipart==0.0.34
+python-dotenv==1.2.4
+google-genai==3.6.1
+shap==0.54.1

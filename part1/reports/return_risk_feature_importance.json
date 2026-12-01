@@ -1,0 +1,223 @@
+{
+  "model": "Random Forest",
+  "method": "Mean Decrease in Impurity",
+  "n_estimators": 200,
+  "max_depth": 6,
+  "transformed_feature_count": 23,
+  "grouped_feature_count": 16,
+  "grouped_features": [
+    {
+      "feature": "payment_method",
+      "label": "Payment method",
+      "importance": 0.21332144341114892,
+      "percentage": 21.33214434111489
+    },
+    {
+      "feature": "effective_price",
+      "label": "Effective price",
+      "importance": 0.0915580874273077,
+      "percentage": 9.15580874273077
+    },
+    {
+      "feature": "previous_return_ratio",
+      "label": "Previous return ratio",
+      "importance": 0.08863498693686232,
+      "percentage": 8.863498693686232
+    },
+    {
+      "feature": "price_inr",
+      "label": "Product price",
+      "importance": 0.0860584372415219,
+      "percentage": 8.60584372415219
+    },
+    {
+      "feature": "customer_tenure_days",
+      "label": "Customer tenure",
+      "importance": 0.08186827509302581,
+      "percentage": 8.186827509302582
+    },
+    {
+      "feature": "delivery_distance_km",
+      "label": "Delivery distance",
+      "importance": 0.0728919062148709,
+      "percentage": 7.289190621487091
+    },
+    {
+      "feature": "discount_pct",
+      "label": "Discount",
+      "importance": 0.07003395179282736,
+      "percentage": 7.003395179282736
+    },
+    {
+      "feature": "delivery_days",
+      "label": "Delivery duration",
+      "importance": 0.05541608495189678,
+      "percentage": 5.541608495189678
+    },
+    {
+      "feature": "num_previous_orders",
+      "label": "Previous orders",
+      "importance": 0.05056195677620852,
+      "percentage": 5.056195677620852
+    },
+    {
+      "feature": "delivery_delay",
+      "label": "Delivery delay",
+      "importance": 0.04785271744212848,
+      "percentage": 4.7852717442128485
+    },
+    {
+      "feature": "product_category",
+      "label": "Product category",
+      "importance": 0.04182219048357018,
+      "percentage": 4.182219048357018
+    },
+    {
+      "feature": "is_fit_sensitive",
+      "label": "Fit-sensitive product",
+      "importance": 0.034108394051717776,
+      "percentage": 3.4108394051717776
+    },
+    {
+      "feature": "num_previous_returns",
+      "label": "Previous returns",
+      "importance": 0.026969384996955975,
+      "percentage": 2.6969384996955976
+    },
+    {
+      "feature": "rating_given",
+      "label": "Customer rating",
+      "importance": 0.02411949532420741,
+      "percentage": 2.4119495324207407
+    },
+    {
+      "feature": "is_weekend_order",
+      "label": "Weekend order",
+      "importance": 0.009097535008171051,
+      "percentage": 0.9097535008171052
+    },
+    {
+      "feature": "is_new_customer",
+      "label": "New customer",
+      "importance": 0.0056851528475787665,
+      "percentage": 0.5685152847578766
+    }
+  ],
+  "transformed_features": [
+    {
+      "feature": "payment_method_COD",
+      "importance": 0.1312580356197552,
+      "percentage": 13.125803561975518
+    },
+    {
+      "feature": "effective_price",
+      "importance": 0.0915580874273077,
+      "percentage": 9.15580874273077
+    },
+    {
+      "feature": "previous_return_ratio",
+      "importance": 0.08863498693686232,
+      "percentage": 8.863498693686232
+    },
+    {
+      "feature": "price_inr",
+      "importance": 0.0860584372415219,
+      "percentage": 8.60584372415219
+    },
+    {
+      "feature": "customer_tenure_days",
+      "importance": 0.08186827509302581,
+      "percentage": 8.186827509302582
+    },
+    {
+      "feature": "delivery_distance_km",
+      "importance": 0.0728919062148709,
+      "percentage": 7.289190621487091
+    },
+    {
+      "feature": "discount_pct",
+      "importance": 0.07003395179282736,
+      "percentage": 7.003395179282736
+    },
+    {
+      "feature": "delivery_days",
+      "importance": 0.05541608495189678,
+      "percentage": 5.541608495189678
+    },
+    {
+      "feature": "num_previous_orders",
+      "importance": 0.05056195677620852,
+      "percentage": 5.056195677620852
+    },
+    {
+      "feature": "delivery_delay",
+      "importance": 0.04785271744212848,
+      "percentage": 4.7852717442128485
+    },
+    {
+      "feature": "payment_method_Prepaid_Card",
+      "importance": 0.03722261148078196,
+      "percentage": 3.722261148078196
+    },
+    {
+      "feature": "payment_method_Prepaid_UPI",
+      "importance": 0.035738251445352094,
+      "percentage": 3.5738251445352094
+    },
+    {
+      "feature": "is_fit_sensitive",
+      "importance": 0.034108394051717776,
+      "percentage": 3.4108394051717776
+    },
+    {
+      "feature": "num_previous_returns",
+      "importance": 0.026969384996955975,
+      "percentage": 2.6969384996955976
+    },
+    {
+      "feature": "rating_given",
+      "importance": 0.02411949532420741,
+      "percentage": 2.4119495324207407
+    },
+    {
+      "feature": "product_category_Apparel",
+      "importance": 0.011606307220168583,
+      "percentage": 1.1606307220168584
+    },
+    {
+      "feature": "payment_method_Wallet",
+      "importance": 0.009102544865259694,
+      "percentage": 0.9102544865259694
+    },
+    {
+      "feature": "is_weekend_order",
+      "importance": 0.009097535008171051,
+      "percentage": 0.9097535008171052
+    },
+    {
+      "feature": "product_category_Electronics",
+      "importance": 0.008865211772976141,
+      "percentage": 0.8865211772976141
+    },
+    {
+      "feature": "product_category_Footwear",
+      "importance": 0.0077530515942094026,
+      "percentage": 0.7753051594209402
+    },
+    {
+      "feature": "product_category_Beauty",
+      "importance": 0.007706559970143544,
+      "percentage": 0.7706559970143544
+    },
+    {
+      "feature": "product_category_Home",
+      "importance": 0.0058910599260725135,
+      "percentage": 0.5891059926072514
+    },
+    {
+      "feature": "is_new_customer",
+      "importance": 0.0056851528475787665,
+      "percentage": 0.5685152847578766
+    }
+  ]
+}

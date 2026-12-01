@@ -1,21 +1,110 @@
+
 from pathlib import Path
+from functools import lru_cache
+
 import torch
+
 from PIL import Image
+from torch import nn
 from torchvision import models, transforms
 
-CLASS_NAMES=["T-shirt/top","Trouser","Pullover","Dress","Coat","Sandal","Shirt","Sneaker","Bag","Ankle boot"]
-MEAN=[0.485,0.456,0.406]; STD=[0.229,0.224,0.225]
-_tf=transforms.Compose([transforms.Grayscale(3),transforms.Resize((224,224)),transforms.ToTensor(),transforms.Normalize(MEAN,STD)])
-_model=None
 
-def _load(path=None):
-    global _model
-    if _model is not None: return _model
-    path=Path(path or Path(__file__).resolve().parent/'models/product_classifier.pt')
-    bundle=torch.load(path,map_location='cpu',weights_only=False)
-    m=models.resnet18(weights=None); m.fc=torch.nn.Sequential(torch.nn.Dropout(0.25),torch.nn.Linear(m.fc.in_features,10)); m.load_state_dict(bundle['state_dict']); m.eval(); _model=m; return m
+ROOT = Path(__file__).resolve().parent
 
-def classify_product_image(image_path:str, model_path=None)->dict:
-    m=_load(model_path); x=_tf(Image.open(image_path).convert('L')).unsqueeze(0)
-    with torch.no_grad(): p=torch.softmax(m(x),dim=1)[0]
-    i=int(p.argmax()); return {'label':CLASS_NAMES[i],'class_id':i,'confidence':float(p[i]),'all_probs':{CLASS_NAMES[j]:float(p[j]) for j in range(10)}}
+MODEL_PATH = (
+    ROOT / "models" / "product_classifier.pt"
+)
+
+
+@lru_cache(maxsize=1)
+def _load_model(path, modified_time):
+    bundle = torch.load(
+        path,
+        map_location="cpu",
+        weights_only=True,
+    )
+
+    class_names = bundle["class_names"]
+    input_size = bundle["input_size"]
+
+    model = models.resnet18(weights=None)
+
+    model.fc = nn.Sequential(
+        nn.Dropout(0.25),
+        nn.Linear(
+            model.fc.in_features,
+            len(class_names),
+        ),
+    )
+
+    model.load_state_dict(
+        bundle["state_dict"]
+    )
+
+    model.eval()
+
+    preprocess = transforms.Compose([
+        transforms.Grayscale(
+            num_output_channels=3
+        ),
+        transforms.Resize(
+            (input_size, input_size)
+        ),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            bundle["imagenet_mean"],
+            bundle["imagenet_std"],
+        ),
+    ])
+
+    return model, preprocess, class_names
+
+
+def classify_product_image(
+    image_path: str,
+    model_path=None,
+) -> dict:
+
+    path = Path(
+        model_path or MODEL_PATH
+    ).resolve()
+
+    if not path.is_file():
+        raise FileNotFoundError(
+            "Product classifier model not found. "
+            "Train the model before running inference."
+        )
+
+    model, preprocess, class_names = _load_model(
+        str(path),
+        path.stat().st_mtime_ns,
+    )
+
+    with Image.open(image_path) as image:
+        image = image.convert("L")
+
+        x = preprocess(image).unsqueeze(0)
+
+    with torch.inference_mode():
+        logits = model(x)
+
+        probabilities = torch.softmax(
+            logits,
+            dim=1,
+        )[0]
+
+    class_id = int(probabilities.argmax())
+
+    all_probs = {
+        name: float(probabilities[index])
+        for index, name in enumerate(class_names)
+    }
+
+    return {
+        "label": class_names[class_id],
+        "class_id": class_id,
+        "confidence": float(
+            probabilities[class_id]
+        ),
+        "all_probs": all_probs,
+    }

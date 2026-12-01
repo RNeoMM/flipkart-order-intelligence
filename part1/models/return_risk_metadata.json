@@ -1,9 +1,36 @@
 {
-  "t_star_rf": 0.47,
-  "risk_medium_cut": 0.47,
-  "risk_high_cut": 0.62,
+  "model_type": "RandomForestClassifier",
+  "model_version": "3.0",
+  "t_star_rf": 0.43,
+  "risk_medium_cut": 0.43,
+  "risk_high_cut": 0.58,
   "best_params": {
     "model__max_depth": 6,
-    "model__n_estimators": 100
-  }
+    "model__n_estimators": 200
+  },
+  "threshold_selection_split": "validation",
+  "features": [
+    "price_inr",
+    "discount_pct",
+    "customer_tenure_days",
+    "num_previous_orders",
+    "num_previous_returns",
+    "delivery_distance_km",
+    "delivery_days",
+    "is_weekend_order",
+    "rating_given",
+    "product_category",
+    "payment_method"
+  ],
+  "engineered_features": [
+    "previous_return_ratio",
+    "effective_price",
+    "is_new_customer",
+    "delivery_delay",
+    "is_fit_sensitive"
+  ],
+  "training_rows": 3600,
+  "validation_rows": 1200,
+  "test_rows": 1200,
+  "random_state": 42
 }

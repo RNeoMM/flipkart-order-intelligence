@@ -1,0 +1,98 @@
+{
+  "version": "2.0",
+  "method": "document-level retrieval",
+  "backend": "sentence-transformers+faiss",
+  "documents": 14,
+  "evaluation_queries": 6,
+  "mean_precision_at_3": 0.38888888888888884,
+  "mean_recall_at_3": 0.9166666666666666,
+  "mean_reciprocal_rank": 1.0,
+  "results": [
+    {
+      "query": "How many days can I return footwear?",
+      "retrieved_docs": [
+        "POL01",
+        "POL03",
+        "POL02"
+      ],
+      "relevant": [
+        "POL01"
+      ],
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "What happens to a COD refund after a return?",
+      "retrieved_docs": [
+        "POL04",
+        "POL11",
+        "POL12"
+      ],
+      "relevant": [
+        "POL04",
+        "POL11"
+      ],
+      "precision_at_3": 0.6666666666666666,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "Can my return be picked up from my address?",
+      "retrieved_docs": [
+        "POL06",
+        "POL12",
+        "POL03"
+      ],
+      "relevant": [
+        "POL06",
+        "POL10"
+      ],
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "What is the promised delivery date based on?",
+      "retrieved_docs": [
+        "POL05",
+        "POL08",
+        "POL02"
+      ],
+      "relevant": [
+        "POL05"
+      ],
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "What condition should a returned product be in?",
+      "retrieved_docs": [
+        "POL12",
+        "POL14",
+        "POL01"
+      ],
+      "relevant": [
+        "POL12"
+      ],
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "How long can I return an electronics product?",
+      "retrieved_docs": [
+        "POL02",
+        "POL03",
+        "POL01"
+      ],
+      "relevant": [
+        "POL02"
+      ],
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ]
+}

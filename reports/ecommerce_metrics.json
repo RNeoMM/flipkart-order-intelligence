@@ -1,0 +1,301 @@
+{
+  "model_version": "1.0",
+  "architecture": "ResNet-18",
+  "dataset": "Shopify Product Catalogue",
+  "device": "mps",
+  "image_mode": "RGB",
+  "class_names": [
+    "apparel",
+    "beauty",
+    "electronics",
+    "furniture",
+    "hardware",
+    "home_garden",
+    "office_supplies",
+    "pet_supplies",
+    "sports",
+    "toys"
+  ],
+  "class_to_idx": {
+    "apparel": 0,
+    "beauty": 1,
+    "electronics": 2,
+    "furniture": 3,
+    "hardware": 4,
+    "home_garden": 5,
+    "office_supplies": 6,
+    "pet_supplies": 7,
+    "sports": 8,
+    "toys": 9
+  },
+  "train_size": 8000,
+  "val_size": 1000,
+  "test_size": 1000,
+  "head_validation_accuracy": 0.501,
+  "best_validation_accuracy": 0.538,
+  "best_stage": "Fine-tuning",
+  "best_epoch": 2,
+  "test_accuracy": 0.491,
+  "test_loss": 1.521697675704956,
+  "macro_f1": 0.4804564168532333,
+  "weighted_f1": 0.4804564168532333,
+  "confusion_matrix": [
+    [
+      80,
+      2,
+      2,
+      1,
+      2,
+      1,
+      0,
+      3,
+      4,
+      5
+    ],
+    [
+      11,
+      49,
+      7,
+      1,
+      3,
+      5,
+      5,
+      11,
+      3,
+      5
+    ],
+    [
+      3,
+      6,
+      46,
+      2,
+      8,
+      7,
+      8,
+      5,
+      7,
+      8
+    ],
+    [
+      3,
+      0,
+      1,
+      82,
+      2,
+      3,
+      1,
+      5,
+      3,
+      0
+    ],
+    [
+      3,
+      6,
+      18,
+      4,
+      36,
+      10,
+      6,
+      4,
+      8,
+      5
+    ],
+    [
+      6,
+      11,
+      13,
+      8,
+      9,
+      25,
+      5,
+      14,
+      6,
+      3
+    ],
+    [
+      2,
+      9,
+      13,
+      3,
+      5,
+      5,
+      39,
+      6,
+      5,
+      13
+    ],
+    [
+      6,
+      5,
+      5,
+      6,
+      9,
+      3,
+      4,
+      43,
+      9,
+      10
+    ],
+    [
+      7,
+      6,
+      10,
+      7,
+      16,
+      3,
+      3,
+      8,
+      31,
+      9
+    ],
+    [
+      4,
+      2,
+      4,
+      5,
+      4,
+      2,
+      7,
+      9,
+      3,
+      60
+    ]
+  ],
+  "classification_report": {
+    "apparel": {
+      "precision": 0.64,
+      "recall": 0.8,
+      "f1-score": 0.7111111111111111,
+      "support": 100.0
+    },
+    "beauty": {
+      "precision": 0.5104166666666666,
+      "recall": 0.49,
+      "f1-score": 0.5,
+      "support": 100.0
+    },
+    "electronics": {
+      "precision": 0.3865546218487395,
+      "recall": 0.46,
+      "f1-score": 0.4200913242009132,
+      "support": 100.0
+    },
+    "furniture": {
+      "precision": 0.6890756302521008,
+      "recall": 0.82,
+      "f1-score": 0.7488584474885844,
+      "support": 100.0
+    },
+    "hardware": {
+      "precision": 0.3829787234042553,
+      "recall": 0.36,
+      "f1-score": 0.3711340206185567,
+      "support": 100.0
+    },
+    "home_garden": {
+      "precision": 0.390625,
+      "recall": 0.25,
+      "f1-score": 0.3048780487804878,
+      "support": 100.0
+    },
+    "office_supplies": {
+      "precision": 0.5,
+      "recall": 0.39,
+      "f1-score": 0.43820224719101125,
+      "support": 100.0
+    },
+    "pet_supplies": {
+      "precision": 0.39814814814814814,
+      "recall": 0.43,
+      "f1-score": 0.41346153846153844,
+      "support": 100.0
+    },
+    "sports": {
+      "precision": 0.3924050632911392,
+      "recall": 0.31,
+      "f1-score": 0.3463687150837989,
+      "support": 100.0
+    },
+    "toys": {
+      "precision": 0.5084745762711864,
+      "recall": 0.6,
+      "f1-score": 0.5504587155963303,
+      "support": 100.0
+    },
+    "accuracy": 0.491,
+    "macro avg": {
+      "precision": 0.47986784298822355,
+      "recall": 0.49099999999999994,
+      "f1-score": 0.4804564168532333,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.4798678429882236,
+      "recall": 0.491,
+      "f1-score": 0.4804564168532333,
+      "support": 1000.0
+    }
+  },
+  "training_history": [
+    {
+      "stage": "Feature Extraction",
+      "epoch": 1,
+      "train_loss": 1.8422672653198242,
+      "train_accuracy": 0.36575,
+      "val_loss": 1.5768999347686767,
+      "val_accuracy": 0.473
+    },
+    {
+      "stage": "Feature Extraction",
+      "epoch": 2,
+      "train_loss": 1.6100854387283325,
+      "train_accuracy": 0.451375,
+      "val_loss": 1.5383436346054078,
+      "val_accuracy": 0.501
+    },
+    {
+      "stage": "Feature Extraction",
+      "epoch": 3,
+      "train_loss": 1.5707653429508208,
+      "train_accuracy": 0.461,
+      "val_loss": 1.5360166110992433,
+      "val_accuracy": 0.486
+    },
+    {
+      "stage": "Fine-tuning",
+      "epoch": 1,
+      "train_loss": 1.6007703585624695,
+      "train_accuracy": 0.459875,
+      "val_loss": 1.4751531438827514,
+      "val_accuracy": 0.526
+    },
+    {
+      "stage": "Fine-tuning",
+      "epoch": 2,
+      "train_loss": 1.0720810055732728,
+      "train_accuracy": 0.636,
+      "val_loss": 1.5110820426940919,
+      "val_accuracy": 0.538
+    },
+    {
+      "stage": "Fine-tuning",
+      "epoch": 3,
+      "train_loss": 0.6225178272724151,
+      "train_accuracy": 0.81,
+      "val_loss": 1.6752871398925782,
+      "val_accuracy": 0.512
+    }
+  ],
+  "sample_images": [
+    "sample_images/apparel.jpg",
+    "sample_images/beauty.jpg",
+    "sample_images/electronics.jpg",
+    "sample_images/furniture.jpg",
+    "sample_images/hardware.jpg",
+    "sample_images/home_garden.jpg",
+    "sample_images/office_supplies.jpg",
+    "sample_images/pet_supplies.jpg",
+    "sample_images/sports.jpg",
+    "sample_images/toys.jpg"
+  ]
+}

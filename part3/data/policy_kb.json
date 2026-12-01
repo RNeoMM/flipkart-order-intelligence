@@ -1,16 +1,77 @@
 [
- {"id":"POL01","title":"Apparel and footwear returns","text":"Apparel and footwear are eligible for return within 7 days of delivery when the item is unused and retains its original tags and packaging. Some seller-specific listings can have different eligibility, so the order page remains the final eligibility check."},
- {"id":"POL02","title":"Electronics returns","text":"Electronics can be requested for return within 7 days of delivery when the product is eligible on the order page. Serial numbers, accessories, and original packaging should remain intact for inspection."},
- {"id":"POL03","title":"Home returns","text":"Eligible home products can generally be returned within 10 days of delivery. Large or installation-required products may have additional pickup and inspection conditions shown on the order."},
- {"id":"POL04","title":"COD refund timeline","text":"For a COD order, an approved refund is processed after the return is received and quality checks are completed. The refund timeline depends on the refund method selected and is shown in the refund status after approval."},
- {"id":"POL05","title":"Delivery SLA","text":"The promised delivery date is calculated from the destination, seller handling time, and logistics availability. Customers can see the current promised date and tracking status from the order details page."},
- {"id":"POL06","title":"Reverse pickup eligibility","text":"Reverse pickup is offered when the order is eligible for return and pickup service is available for the delivery address. If pickup is unavailable, the return flow can provide a self-ship option where supported."},
- {"id":"POL07","title":"Damaged on delivery","text":"If an item arrives visibly damaged, the customer should report the issue through the order support flow as soon as possible. Photos or other evidence may be requested during the resolution process."},
- {"id":"POL08","title":"Wrong item received","text":"A wrong-item complaint should be raised from the order's support options so the catalog and fulfillment details can be checked. The item should be kept in the received condition until the resolution is completed."},
- {"id":"POL09","title":"Exchange requests","text":"Exchange is available only for listings that show an exchange option and an eligible replacement size or variant. Exchange eligibility can differ from return eligibility and is confirmed during the request flow."},
- {"id":"POL10","title":"Pickup attempt","text":"For an approved reverse pickup, the carrier may make the pickup attempt during the scheduled service window. If a pickup attempt fails, the order status should be checked for the next available action."},
- {"id":"POL11","title":"Refund status","text":"After a refund is approved, its status can be tracked from the order details or refund section. Bank or payment-provider posting time can vary after the platform marks the refund as processed."},
- {"id":"POL12","title":"Return condition","text":"Returned products should be kept in the condition required by the listing, including relevant tags, accessories, manuals, and packaging. A return can be rejected after inspection if the required condition is not met."},
- {"id":"POL13","title":"Cancellation before dispatch","text":"An order can usually be cancelled from the order page while the cancellation option is available. Once dispatch has progressed, cancellation may no longer be offered and the customer may need to use the eligible return process."},
- {"id":"POL14","title":"Installation products","text":"For products requiring installation, return or replacement handling can depend on installation status and the seller's policy. Customers should follow the support option displayed for the specific order."}
+  {
+    "id": "POL01",
+    "title": "Apparel and footwear returns",
+    "text": "Apparel and footwear are eligible for return within 7 days of delivery when the item is unused and retains its original tags and packaging. Some seller-specific listings can have different eligibility, so the order page remains the final eligibility check."
+  },
+  {
+    "id": "POL02",
+    "title": "Electronics returns",
+    "text": "Electronics can be requested for return within 7 days of delivery when the product is eligible on the order page. Serial numbers, accessories, and original packaging should remain intact for inspection."
+  },
+  {
+    "id": "POL03",
+    "title": "Home returns",
+    "text": "Eligible home products can generally be returned within 10 days of delivery. Large or installation-required products may have additional pickup and inspection conditions shown on the order."
+  },
+  {
+    "id": "POL04",
+    "title": "COD refund timeline",
+    "text": "For a COD order, an approved refund is processed after the return is received and quality checks are completed. The refund timeline depends on the refund method selected and is shown in the refund status after approval."
+  },
+  {
+    "id": "POL05",
+    "title": "Delivery SLA",
+    "text": "The promised delivery date is calculated from the destination, seller handling time, and logistics availability. Customers can see the current promised date and tracking status from the order details page."
+  },
+  {
+    "id": "POL06",
+    "title": "Reverse pickup eligibility",
+    "text": "Reverse pickup is offered when the order is eligible for return and pickup service is available for the delivery address. If pickup is unavailable, the return flow can provide a self-ship option where supported."
+  },
+  {
+    "id": "POL07",
+    "title": "Damaged on delivery",
+    "text": "If an item arrives visibly damaged, the customer should report the issue through the order support flow as soon as possible. Photos or other evidence may be requested during the resolution process."
+  },
+  {
+    "id": "POL08",
+    "title": "Wrong item received",
+    "text": "A wrong-item complaint should be raised from the order's support options so the catalog and fulfillment details can be checked. The item should be kept in the received condition until the resolution is completed."
+  },
+  {
+    "id": "POL09",
+    "title": "Exchange requests",
+    "text": "Exchange is available only for listings that show an exchange option and an eligible replacement size or variant. Exchange eligibility can differ from return eligibility and is confirmed during the request flow."
+  },
+  {
+    "id": "POL10",
+    "title": "Pickup attempt",
+    "text": "For an approved reverse pickup, the carrier may make the pickup attempt during the scheduled service window. If a pickup attempt fails, the order status should be checked for the next available action."
+  },
+  {
+    "id": "POL11",
+    "title": "Refund status",
+    "text": "After a refund is approved, its status can be tracked from the order details or refund section. Bank or payment-provider posting time can vary after the platform marks the refund as processed."
+  },
+  {
+    "id": "POL12",
+    "title": "Return condition",
+    "text": "Returned products should be kept in the condition required by the listing, including relevant tags, accessories, manuals, and packaging. A return can be rejected after inspection if the required condition is not met."
+  },
+  {
+    "id": "POL13",
+    "title": "Cancellation before dispatch",
+    "text": "An order can usually be cancelled from the order page while the cancellation option is available. Once dispatch has progressed, cancellation may no longer be offered and the customer may need to use the eligible return process."
+  },
+  {
+    "id": "POL14",
+    "title": "Installation products",
+    "text": "For products requiring installation, return or replacement handling can depend on installation status and the seller's policy. Customers should follow the support option displayed for the specific order."
+  },
+  {
+    "id": "POL15",
+    "title": "Cash on delivery (COD) payments",
+    "text": "Cash on delivery (COD) is a payment method where the customer pays for an order at the time of delivery. COD availability may depend on the product, delivery address and checkout options. Customers should check the available payment methods during checkout."
+  }
 ]
